@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Luxury Aurora Estate - Final Edition</title>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+<body>
+    <a-scene shadow="type: pcfsoft" renderer="colorManagement: true;">
+        <a-assets>
+            <img id="grassTex" src="https://cdn.jsdelivr.net/gh/mrdoob/three.js@master/examples/textures/terrain/grasslight-big.jpg">
+            <img id="aurora" src="aurora.jpg">
+            
+            <a-asset-item id="luxury-villa-model" src="modern_luxury_villa_house_building.glb"></a-asset-item>
+            <a-asset-item id="maybach-model" src="maybach.glb"></a-asset-item>
+            <a-asset-item id="cybertruck-model" src="cybertruck.glb"></a-asset-item>
+        </a-assets>
+
+        <a-sky src="#aurora" rotation="0 -90 0"></a-sky>
+        <a-plane rotation="-90 0 0" width="1000" height="1000" src="#grassTex" repeat="100 100" shadow="receive: true"></a-plane>
+
+        <a-entity id="rig" position="0 5 45" wasd-controls="acceleration: 100" look-controls>
+            <a-camera>
+                <a-cursor color="#f1c40f"></a-cursor>
+            </a-camera>
+        </a-entity>
+
+        <a-light type="ambient" intensity="0.3" color="#443355"></a-light>
+        <a-light type="directional" position="-10 20 20" intensity="0.6" color="#FFCCAA" castShadow="true"></a-light>
+
+        <a-box id="driveway" position="0 0.02 25" width="12" height="0.05" depth="30" color="#222" shadow="receive: true"></a-box>
+        
+        <a-entity id="entrance-lights">
+            <a-entity position="-7 0 38">
+                <a-cylinder radius="0.1" height="4" color="#333"></a-cylinder>
+                <a-sphere position="0 2.2 0" radius="0.3" color="#FFB347" material="emissive: #FFB347; emissiveIntensity: 2"></a-sphere>
+                <a-light type="point" color="#FFB347" intensity="1.5" distance="15"></a-light>
+            </a-entity>
+            <a-entity position="7 0 38">
+                <a-cylinder radius="0.1" height="4" color="#333"></a-cylinder>
+                <a-sphere position="0 2.2 0" radius="0.3" color="#FFB347" material="emissive: #FFB347; emissiveIntensity: 2"></a-sphere>
+                <a-light type="point" color="#FFB347" intensity="1.5" distance="15"></a-light>
+            </a-entity>
+        </a-entity>
+
+        <a-entity id="front-gate" position="0 0 40">
+            <a-box position="-18 2 0" width="25" height="4" depth="1" color="#222"></a-box>
+            <a-box position="18 2 0" width="25" height="4" depth="1" color="#222"></a-box>
+            <a-box id="gate-door" position="0 2 0" width="10" height="3.8" depth="0.2" color="#444" 
+                   animation="property: position; to: 10 2 0; dur: 5000; delay: 2000; dir: alternate; loop: true">
+            </a-box>
+        </a-entity>
+
+        <a-entity gltf-model="#luxury-villa-model" position="0 0 0" scale="10 10 10" shadow="cast: true; receive: true">
+            <a-light type="point" position="0 1 0" color="#FFB347" intensity="1" distance="10"></a-light>
+        </a-entity>
+
+        <a-entity gltf-model="#maybach-model" position="-48.37 0.880 107.08" rotation="0 90 0" scale="10 10 10" shadow="cast: true"></a-entity>
+        <a-entity gltf-model="#cybertruck-model" position="-51.74 -1.817 91.438" rotation="0 90 0" scale="13 13 13" shadow="cast: true"></a-entity>
+
+        <a-entity id="pool-area" position="25 0.1 5">
+            <a-box width="15" height="0.2" depth="25" color="#333"></a-box>
+            <a-box width="14" height="0.1" depth="24" position="0 0.1 0" 
+                   material="color: #00ffff; opacity: 0.5; transparent: true; metalness: 0.9"
+                   animation="property: position; from: 0 0.1 0; to: 0 0.15 0; dur: 2000; dir: alternate; loop: true">
+            </a-box>
+            <a-light type="point" position="0 0.5 0" color="#00ffff" intensity="1" distance="12"></a-light>
+        </a-entity>
+
+    </a-scene>
+</body>
+</html>
+
+
